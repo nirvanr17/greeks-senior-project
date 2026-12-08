@@ -1,0 +1,102 @@
+:root {
+  --ink: #1c2430;
+  --muted: #5b6573;
+  --line: #d9dee5;
+  --bg: #fbfbf9;
+  --card: #ffffff;
+  --accent: #1f4e79;
+  /* One fixed color per maturity, matching the paper's figures (Matplotlib tab colors). */
+  --long: #1f77b4;
+  --half: #ff7f0e;
+  --short: #2ca02c;
+  --linear: #8c564b;
+  --quad: #9467bd;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: var(--bg);
+  font: 17px/1.6 Georgia, "Times New Roman", serif;
+}
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+h1, h2, h3, .eyebrow, .toc, button, .button, .chip, table, .slider-label, figcaption, footer, .notice {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1 { font-size: 2.4rem; line-height: 1.15; margin: .2em 0 .3em; }
+h2 { font-size: 1.45rem; margin: 2.4em 0 .6em; padding-top: .4em; border-top: 1px solid var(--line); }
+a { color: var(--accent); }
+.hero { background: linear-gradient(135deg, #eef3f8, #f6f8f3); border-bottom: 1px solid var(--line); padding: 44px 0 26px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .78rem; color: var(--muted); margin: 0; }
+.lede { font-size: 1.12rem; max-width: 760px; }
+.toc { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 18px; font-size: .9rem; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.notice { margin: 26px 0 0; padding: 14px 18px; background: #fff8e6; border: 1px solid #f0d58a; border-radius: 8px; font-size: .92rem; }
+.small { font-size: .88rem; color: var(--muted); }
+.formula { display: block; text-align: center; margin: .8em 0; font-size: 1.1rem; }
+.table-scroll { overflow-x: auto; margin: 1em 0; }
+table { border-collapse: collapse; width: 100%; font-size: .9rem; background: var(--card); }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+thead th { background: #f1f4f7; font-weight: 600; }
+.readout td:not(:first-child), .readout th:not(:first-child),
+.compare td:not(:first-child), .compare th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+th.col-long { color: var(--long); }
+th.col-half { color: #c25e00; }
+th.col-short { color: var(--short); }
+.compare td:nth-child(3) { background: rgba(44,160,44,.06); }
+.controls { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 1em 0; }
+.slider-label { display: flex; justify-content: space-between; font-weight: 600; font-size: .95rem; }
+.slider-label output { font-variant-numeric: tabular-nums; color: var(--accent); }
+input[type=range] { width: 100%; margin: 10px 0; accent-color: var(--accent); }
+.control-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+button, .button {
+  font-size: .88rem; padding: 7px 14px; border-radius: 6px; border: 1px solid var(--accent);
+  background: #fff; color: var(--accent); cursor: pointer; text-decoration: none; display: inline-block;
+}
+.button { background: var(--accent); color: #fff; }
+button:hover { background: #eef3f8; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font-size: .86rem; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 8px; background: #fff; cursor: pointer; }
+.swatch { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
+.swatch.long { background: var(--long); } .swatch.half { background: var(--half); } .swatch.short { background: var(--short); }
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.chart-card { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 10px 4px; }
+.chart-card figcaption { font-size: .88rem; font-weight: 600; margin: 2px 6px 4px; }
+.chart-card svg { width: 100%; height: auto; display: block; }
+svg text { font: 12px system-ui, sans-serif; fill: var(--muted); }
+svg text.label { fill: var(--ink); font-size: 12.5px; }
+svg .grid line { stroke: #edf0f3; }
+svg .axis { stroke: #9aa3ad; }
+svg .ref.strike { stroke: #666; stroke-dasharray: 6 4; }
+svg .ref.spot { stroke: #333; stroke-dasharray: 2 3; }
+svg .cursor { stroke: var(--accent); stroke-opacity: .35; stroke-width: 1.5; }
+svg .curve { fill: none; stroke-width: 2.2; }
+svg .curve.long { stroke: var(--long); } svg .curve.half { stroke: var(--half); } svg .curve.short { stroke: var(--short); }
+svg .curve.linear { stroke: var(--linear); stroke-dasharray: 7 4; }
+svg .curve.quad { stroke: var(--quad); stroke-dasharray: 10 3 2 3; }
+svg .legend text { fill: var(--ink); font-size: 12px; }
+svg .dot { stroke: #fff; stroke-width: 1.5; }
+svg .dot.long { fill: var(--long); } svg .dot.half { fill: var(--half); } svg .dot.short { fill: var(--short); }
+svg .dot.linear { fill: var(--linear); } svg .dot.quad { fill: var(--quad); }
+.insight { margin-top: 12px; padding: 12px 16px; border-left: 4px solid var(--accent); background: #f3f6fa; font-size: .95rem; }
+.chart-card.wide { margin-top: 1em; }
+.takeaways li { margin-bottom: .6em; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.gallery figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px; }
+.gallery figure.span-2 { grid-column: span 2; }
+.gallery img { width: 100%; height: auto; display: block; }
+.gallery figcaption { font-size: .86rem; margin-top: 8px; color: var(--ink); }
+.gallery .why { display: block; margin-top: 6px; color: var(--muted); }
+pre { background: #1e2530; color: #e8edf2; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: .88rem; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; }
+.refs li { margin-bottom: .4em; }
+footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 36px; }
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.9rem; }
+  .charts, .gallery { grid-template-columns: 1fr; }
+  .gallery figure.span-2 { grid-column: auto; }
+  table { font-size: .8rem; }
+  th, td { padding: 6px 7px; }
+  .readout td:first-child { min-width: 150px; }
+}
