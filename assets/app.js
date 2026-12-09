@@ -133,7 +133,7 @@
 
   function drawGreekCharts() {
     const ks = shown();
-    deltaChart.ylo = -1; deltaChart.yhi = 0;
+    deltaChart.ylo = 0; deltaChart.yhi = 1;
     let gmax = 0;
     for (const k of ks) for (const g of curves[k].gamma) gmax = Math.max(gmax, g);
     gammaChart.ylo = 0; gammaChart.yhi = (gmax || 0.002) * 1.08;
@@ -180,7 +180,7 @@
     const head = "<thead><tr><th>Per share, at x = " + money(x) + "</th>" +
       ks.map((k) => `<th class="col-${MATS[k].cls}">${MATS[k].label}</th>`).join("") + "</tr></thead>";
     const rows = [
-      ["Put value", (k) => money(v[k].u, 4)],
+      ["Call value", (k) => money(v[k].u, 4)],
       ["Delta Δ: change per $1 rise in the stock", (k) => fmt(v[k].d, 4)],
       ["Gamma Γ: change in Delta per $1", (k) => v[k].g.toFixed(6)],
       ["Theta Θ: value lost per day (course sign)", (k) => fmt(v[k].th, 4)],
@@ -190,13 +190,13 @@
     // A short, hedged plain-language reading of the current numbers.
     const parts = [];
     if (v.long) {
-      parts.push(`At a stock price of ${money(x)}, a $1 rise in COST lowers the January 2028 put's value by about ${money(-v.long.d, 2)} per share (Delta ${fmt(v.long.d, 4)}).`);
+      parts.push(`At a stock price of ${money(x)}, a $1 rise in COST raises the January 2028 call's value by about ${money(v.long.d, 2)} per share (Delta ${fmt(v.long.d, 4)}).`);
     }
     if (v.long && v.short) {
       const ratio = v.short.g / v.long.g;
       parts.push(ratio >= 1
-        ? `The 45-day put's Gamma is about ${ratio.toFixed(1)} times as large, so its Delta changes faster.`
-        : `The 45-day put's Gamma is only about ${ratio.toFixed(2)} times as large here: far from the strike, a short-dated put's Gamma falls toward zero.`);
+        ? `The 45-day call's Gamma is about ${ratio.toFixed(1)} times as large, so its Delta changes faster.`
+        : `The 45-day call's Gamma is only about ${ratio.toFixed(2)} times as large here: far from the strike, a short-dated call's Gamma falls toward zero.`);
     }
     const peakL = G.gammaPeak(G.TAU), peakS = G.gammaPeak(G.TAU_SHORT);
     parts.push(`Gamma peaks near ${money(peakL, 0)} for January 2028 and near ${money(peakS, 0)} for 45 days.`);
@@ -220,7 +220,7 @@
   const taylorTable = document.getElementById("taylorTable");
   const TX_LO = 0.8 * G.S0, TX_HI = 1.2 * G.S0;
   const taylorChart = makeChart(document.getElementById("taylorChart"), {
-    width: 900, height: 340, xlo: TX_LO, xhi: TX_HI, xLabel: "COST stock price x", yLabel: "Put value per share ($)", yFormat: (v) => "$" + v,
+    width: 900, height: 340, xlo: TX_LO, xhi: TX_HI, xLabel: "COST stock price x", yLabel: "Call value per share ($)", yFormat: (v) => "$" + v,
   });
   addClip(taylorChart);
 
@@ -242,7 +242,7 @@
     el("path", { d: pathFor(c, tx, exact), class: "curve exact " + MATS[k].cls }, c.gLines);
     el("path", { d: pathFor(c, tx, lin), class: "curve linear" }, c.gLines);
     el("path", { d: pathFor(c, tx, quad), class: "curve quad" }, c.gLines);
-    const lg = el("g", { class: "legend", transform: `translate(${c.m.l + c.pw - 230}, ${c.m.t + 10})` }, c.gLines);
+    const lg = el("g", { class: "legend", transform: `translate(${c.m.l + 16}, ${c.m.t + 14})` }, c.gLines);
     [["Exact value", "exact " + MATS[k].cls], ["Delta only", "linear"], ["Delta + Gamma", "quad"]].forEach(([name, cls], i) => {
       el("line", { x1: 0, x2: 26, y1: i * 20, y2: i * 20, class: "curve " + cls }, lg);
       const tt = el("text", { x: 34, y: i * 20 + 4 }, lg); tt.textContent = name;
@@ -260,7 +260,7 @@
     const lin = D * h, quad = lin + 0.5 * Gm * h * h;
     const rel = (e) => (exact === 0 ? "" : ` (${(100 * Math.abs(e) / Math.abs(exact)).toFixed(1)}%)`);
     taylorTable.innerHTML =
-      `<thead><tr><th>${MATS[k].label}, stock moves ${money(h)}</th><th>Change in put value</th><th>Error</th></tr></thead><tbody>` +
+      `<thead><tr><th>${MATS[k].label}, stock moves ${money(h)}</th><th>Change in call value</th><th>Error</th></tr></thead><tbody>` +
       `<tr><td>Exact (recomputed from the formula)</td><td>${money(exact, 4)}</td><td>—</td></tr>` +
       `<tr><td>Delta only: Δh (straight line)</td><td>${money(lin, 4)}</td><td>${money(lin - exact, 4)}${rel(lin - exact)}</td></tr>` +
       `<tr><td>Delta + Gamma: Δh + ½Γh² (curve)</td><td>${money(quad, 4)}</td><td>${money(quad - exact, 4)}${rel(quad - exact)}</td></tr>` +

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Greeks of a Costco Put: Interactive Companion</title>
-  <meta name="description" content="Interactive companion to a MAT 499 senior project on three option Greeks (Delta, Gamma, Theta) under Black–Scholes, applied to a Costco put.">
+  <title>The Greeks of a Costco Call: Interactive Companion</title>
+  <meta name="description" content="Interactive companion to a MAT 499 senior project on three option Greeks (Delta, Gamma, Theta) under Black–Scholes, applied to a Costco call.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -12,7 +12,7 @@
   <header class="hero">
     <div class="wrap">
       <p class="eyebrow">MAT 499 Senior Project in Mathematics · Saint Leo University</p>
-      <h1>The Greeks of a Costco Put</h1>
+      <h1>The Greeks of a Costco Call</h1>
       <p class="lede">A hands-on companion to <em>Mathematical Exploration of the Greeks Applied in Finance</em> by Nirvan Ramnarine. No finance background is needed: read the three short ideas below, then move the sliders and watch the numbers respond.</p>
       <nav class="toc" aria-label="Sections">
         <a href="#start">Start here</a>
@@ -36,20 +36,20 @@
           <p>A share of ownership in a company. Its price changes constantly, and nobody knows where it will be in the future. Here the stock is Costco (COST), at $1,073.06.</p>
         </div>
         <div class="pcard">
-          <h3>A put option</h3>
-          <p>The right to sell one share at a fixed price (the <b>strike</b>, here $1,000) on a fixed date (January 21, 2028). It pays off if the stock falls below the strike, so it works like insurance against a decline.</p>
+          <h3>A call option</h3>
+          <p>The right to buy one share at a fixed price (the <b>strike</b>, here $1,000) on a fixed date (January 21, 2028). It pays off if the stock ends above the strike, so it gains value when the stock rises.</p>
         </div>
         <div class="pcard">
           <h3>The three Greeks</h3>
-          <p>Partial derivatives of the put's value <i>u</i>(<i>x</i>, <i>t</i>):</p>
+          <p>Partial derivatives of the call's value <span class="nw"><i>u</i>(<i>x</i>, <i>t</i>, σ, <i>r</i>)</span>. The volatility σ and the interest rate <i>r</i> are held fixed, so only the stock price <i>x</i> and the time <i>t</i> vary.</p>
           <ul class="greeks">
-            <li><b>Delta Δ</b>: change in value per $1 rise in the stock (the slope).</li>
-            <li><b>Gamma Γ</b>: how fast Delta changes (the curvature).</li>
-            <li><b>Theta Θ</b>: value lost as one day passes.</li>
+            <li><b>Delta Δ</b>, price sensitivity: change in value per $1 rise in the stock (the slope).</li>
+            <li><b>Gamma Γ</b>, acceleration of price sensitivity: how fast Delta changes (the curvature).</li>
+            <li><b>Theta Θ</b>, time decay: value lost as one day passes.</li>
           </ul>
         </div>
       </div>
-      <p class="small">All numbers are model values from fixed inputs dated December 1, 2026, not live market data. The 45-day put is an illustrative scenario. Theta uses the course sign, Θ = −u<sub>t</sub>, which is opposite to the market convention. Nothing here is investment advice.</p>
+      <p class="small">All numbers are model values from fixed inputs dated December 1, 2026, not live market data. The 45-day call is an illustrative scenario. Theta uses the course sign, Θ = −u<sub>t</sub>, which is opposite to the market convention. Nothing here is investment advice.</p>
     </section>
 
     <section id="explorer">
@@ -57,8 +57,8 @@
       <div class="try">
         <p class="try-title">Try this</p>
         <ol>
-          <li>Drag the slider to the <b>left</b> (the stock falls). Delta moves toward −1: the put gains more for each further drop.</li>
-          <li>Watch the <b>Gamma</b> chart. It peaks near <b>$890</b> for the January 2028 put (blue) and near <b>$988</b> for the 45-day put (green).</li>
+          <li>Drag the slider to the <b>left</b> (the stock falls). Delta falls toward 0: the call responds less and less to the stock. Drag it to the <b>right</b> and Delta climbs toward 1.</li>
+          <li>Watch the <b>Gamma</b> chart. It peaks near <b>$796</b> for the January 2028 call (blue) and near <b>$976</b> for the 45-day call (green).</li>
           <li>Press <b>Reset</b> to return to today's price.</li>
         </ol>
       </div>
@@ -80,12 +80,12 @@
 
       <div class="charts">
         <figure class="chart-card">
-          <figcaption>Delta: the slope of the put value</figcaption>
-          <svg id="deltaChart" role="img" aria-label="Delta of the put against the stock price"></svg>
+          <figcaption>Delta: the slope of the call value</figcaption>
+          <svg id="deltaChart" role="img" aria-label="Delta of the call against the stock price"></svg>
         </figure>
         <figure class="chart-card">
           <figcaption>Gamma: how fast Delta changes</figcaption>
-          <svg id="gammaChart" role="img" aria-label="Gamma of the put against the stock price"></svg>
+          <svg id="gammaChart" role="img" aria-label="Gamma of the call against the stock price"></svg>
         </figure>
       </div>
       <p class="small">Dashed line: the $1,000 strike. Dotted line: today's price, $1,073.06. The moving marker is the slider price.</p>
@@ -93,12 +93,12 @@
       <div class="table-scroll">
         <table class="readout" id="readout" aria-live="polite"></table>
       </div>
-      <p class="small">Formulas: Δ = −e<sup>−qτ</sup>N(−d<sub>1</sub>) and Γ = e<sup>−qτ</sup>φ(d<sub>1</sub>)/(xσ√τ), where N is the normal CDF and φ the normal density.</p>
+      <p class="small">Formulas: Δ = e<sup>−qτ</sup>N(d<sub>1</sub>) and Γ = e<sup>−qτ</sup>φ(d<sub>1</sub>)/(xσ√τ), where N is the normal CDF and φ the normal density.</p>
     </section>
 
     <section id="taylor">
       <h2>2. Predicting a price change with Delta and Gamma</h2>
-      <p>If COST moves by <i>h</i> dollars, the new put value is approximately
+      <p>If COST moves by <i>h</i> dollars, the new call value is approximately
         <span class="formula">u(x<sub>0</sub> + h) ≈ u(x<sub>0</sub>) + Δh + ½Γh²</span>
         Using Delta alone gives a straight line (the tangent line). Adding Gamma bends it into a curve that follows the true value more closely.</p>
       <div class="try">
@@ -106,7 +106,7 @@
         <ol>
           <li>Set the move to <b>−10%</b>. The Delta-only estimate falls below the exact value, as convexity predicts.</li>
           <li>Compare the errors in the table: adding Gamma makes the estimate much closer.</li>
-          <li>Switch to the <b>45-day put</b>. Its stronger curvature makes both estimates less accurate.</li>
+          <li>Switch to the <b>45-day call</b>. Its stronger curvature makes both estimates less accurate.</li>
         </ol>
       </div>
 
@@ -115,8 +115,8 @@
         <input type="range" id="move" min="-15" max="15" step="0.5" value="-5">
         <div class="control-row">
           <span class="chip-group" role="radiogroup" aria-label="Contract">
-            <label class="chip"><input type="radio" name="taylorTau" value="long" checked><span class="swatch long"></span>Jan 2028 put</label>
-            <label class="chip"><input type="radio" name="taylorTau" value="short"><span class="swatch short"></span>45-day put (illustrative)</label>
+            <label class="chip"><input type="radio" name="taylorTau" value="long" checked><span class="swatch long"></span>Jan 2028 call</label>
+            <label class="chip"><input type="radio" name="taylorTau" value="short"><span class="swatch short"></span>45-day call (illustrative)</label>
           </span>
         </div>
       </div>
@@ -125,39 +125,39 @@
         <table class="readout" id="taylorTable" aria-live="polite"></table>
       </div>
       <figure class="chart-card wide">
-        <figcaption>Put value per share: exact value versus the two estimates</figcaption>
-        <svg id="taylorChart" role="img" aria-label="Put value with linear and quadratic Taylor approximations"></svg>
+        <figcaption>Call value per share: exact value versus the two estimates</figcaption>
+        <svg id="taylorChart" role="img" aria-label="Call value with linear and quadratic Taylor approximations"></svg>
       </figure>
-      <p class="small">For the January 2028 put, the Delta–Gamma error is −$0.1307 for a 5% fall and −$1.0179 for a 10% fall (Table 3 in the paper). For the 45-day put the same moves give about −$1.15 and −$8.28.</p>
+      <p class="small">For the January 2028 call, the Delta–Gamma error is <span class="nw">−$0.0549</span> for a 5% fall and <span class="nw">−$0.4360</span> for a 10% fall (Table 3 in the paper). For the 45-day call the same moves give about <span class="nw">−$0.41</span> and <span class="nw">−$2.95</span>.</p>
     </section>
 
     <section id="maturity">
-      <h2>3. Long versus short: the same put with 45 days left</h2>
-      <p>To see the effect of time alone, the paper compares the January 2028 put with an illustrative 45-day put (expiring January 15, 2027). Everything else is held fixed. This is a model comparison, not a second market quote.</p>
+      <h2>3. Long versus short: the same call with 45 days left</h2>
+      <p>To see the effect of time alone, the paper compares the January 2028 call with an illustrative 45-day call (expiring January 15, 2027). Everything else is held fixed. This is a model comparison, not a second market quote.</p>
       <div class="table-scroll">
         <table class="compare">
           <thead>
             <tr><th>Per share, at today's price</th><th class="col-long">Jan 2028</th><th class="col-short">45 days</th></tr>
           </thead>
           <tbody>
-            <tr><td>Put value</td><td>$40.5422</td><td>$5.4650</td></tr>
-            <tr><td>Delta Δ</td><td>−0.2577</td><td>−0.1367</td></tr>
-            <tr><td>Gamma Γ</td><td>0.001385</td><td>0.002864</td></tr>
-            <tr><td>Stock price where Gamma peaks</td><td>$890</td><td>$988</td></tr>
-            <tr><td>Theta Θ per day (course sign)</td><td>0.0544</td><td>0.1691</td></tr>
+            <tr><td>Call value</td><td>$205.5636</td><td>$96.0644</td></tr>
+            <tr><td>Delta Δ</td><td>0.6900</td><td>0.7624</td></tr>
+            <tr><td>Gamma Γ</td><td>0.000932</td><td>0.002509</td></tr>
+            <tr><td>Stock price where Gamma peaks</td><td>$796</td><td>$976</td></tr>
+            <tr><td>Theta Θ per day (course sign)</td><td>0.2124</td><td>0.4997</td></tr>
           </tbody>
         </table>
       </div>
       <ul class="takeaways">
-        <li><strong>Gamma roughly doubles</strong>, and its peak moves toward the $1,000 strike and becomes taller and narrower.</li>
-        <li><strong>Theta roughly triples</strong>: the short put loses about 17 cents a day versus about 5 cents, even though it is worth about one-seventh as much.</li>
+        <li><strong>Gamma is about 2.7 times as large</strong>, and its peak moves toward the $1,000 strike and becomes taller and narrower.</li>
+        <li><strong>Theta more than doubles</strong>: the short call loses about 50 cents a day versus about 21 cents, even though it is worth less than half as much.</li>
         <li><strong>The Delta-only estimate gets worse</strong>, because the value curve bends more sharply.</li>
       </ul>
     </section>
 
     <section id="inputs">
       <h2>The inputs</h2>
-      <p>The model uses Black–Scholes with Merton's dividend adjustment, applied to a put through put–call parity. The real contract can be exercised early (American); its value from a 200-step binomial tree is $43.19, compared with $40.54 for the formula.</p>
+      <p>The model uses Black–Scholes with Merton's dividend adjustment. The real contract can be exercised early (American). A 200-step binomial tree gives $205.72 with or without early exercise, close to the formula's $205.56, so early exercise adds nothing for this call.</p>
       <div class="table-scroll">
         <table>
           <thead><tr><th>Input</th><th>Symbol</th><th>Value</th><th>Source</th></tr></thead>
@@ -167,39 +167,39 @@
             <tr><td>Time to expiration</td><td>τ</td><td>1.139726 years (416 days)</td><td>Contract terms</td></tr>
             <tr><td>Risk-free interest rate</td><td><i>r</i></td><td>4.5686%</td><td>1- and 2-year Treasury yields (FRED)</td></tr>
             <tr><td>Dividend yield</td><td><i>q</i></td><td>0.5480%</td><td>Forward dividend $5.88 / price</td></tr>
-            <tr><td>Volatility</td><td>σ</td><td>20.29%</td><td>Implied volatility Yahoo Finance reported for this put, retained as an input</td></tr>
+            <tr><td>Volatility</td><td>σ</td><td>32.64%</td><td>Implied volatility Yahoo Finance reported for this call, retained as an input</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
 <section id="figures">
-      <h2>5. Figures from the paper</h2>
-      <p>These are the seven figures from the paper, made by the Python script below. Each maturity keeps one color throughout: blue for January 2028 (416 days), orange for 0.5 years, and green for the illustrative 45-day put.</p>
+      <h2>Figures from the paper</h2>
+      <p>These are the seven figures from the paper, made by the Python script below. Each maturity keeps one color throughout: blue for January 2028 (416 days), orange for 0.5 years, and green for the illustrative 45-day call.</p>
       <div class="gallery">
         <figure>
-          <a href="assets/figures/figure_1.png"><img src="assets/figures/figure_1.png" alt="Figure 1: put value against stock price for three maturities with American lattice values" loading="lazy"></a>
-          <figcaption><strong>Figure 1.</strong> Value per share of the COST $1,000 put against the stock price for three maturities (r = 4.57%, q = 0.55%, σ = 20.29%). Circles show the 200-step American lattice value at the actual maturity; the dashed line is the expiration payoff and the dotted line the retained Dec 1, 2026 price.
-            <span class="why">Why it matters: the price is decreasing and convex in x, and the American value sits above the European curve, most visibly deep in the money.</span></figcaption>
+          <a href="assets/figures/figure_1.png"><img src="assets/figures/figure_1.png" alt="Figure 1: call value against stock price for three maturities with American lattice values" loading="lazy"></a>
+          <figcaption><strong>Figure 1.</strong> Value per share of the COST $1,000 call against the stock price for three maturities (r = 4.57%, q = 0.55%, σ = 32.64%). Circles show the 200-step American lattice value at the actual maturity; the dashed line is the expiration payoff and the dotted line the retained Dec 1, 2026 price.
+            <span class="why">Why it matters: the price is increasing and convex in x, and the American values lie on the European curve, so early exercise adds nothing here.</span></figcaption>
         </figure>
         <figure>
-          <a href="assets/figures/figure_2.png"><img src="assets/figures/figure_2.png" alt="Figure 2: Delta of the put against stock price" loading="lazy"></a>
-          <figcaption><strong>Figure 2.</strong> Delta of the COST put, Δ = −e<sup>−qτ</sup>N(−d<sub>1</sub>), against the stock price.
-            <span class="why">Why it matters: Delta rises from about −1 to 0 in the shape of a normal CDF, and the transition sharpens as maturity shortens.</span></figcaption>
+          <a href="assets/figures/figure_2.png"><img src="assets/figures/figure_2.png" alt="Figure 2: Delta of the call against stock price" loading="lazy"></a>
+          <figcaption><strong>Figure 2.</strong> Delta of the COST call, Δ = e<sup>−qτ</sup>N(d<sub>1</sub>), against the stock price.
+            <span class="why">Why it matters: Delta rises from about 0 toward 1 in the shape of a normal CDF, and the transition sharpens as maturity shortens.</span></figcaption>
         </figure>
         <figure>
-          <a href="assets/figures/figure_3.png"><img src="assets/figures/figure_3.png" alt="Figure 3: Gamma of the put against stock price" loading="lazy"></a>
-          <figcaption><strong>Figure 3.</strong> Gamma of the COST put, Γ = e<sup>−qτ</sup>φ(d<sub>1</sub>)/(xσ√τ). At the actual maturity Gamma peaks near $890; it grows taller and narrower around the strike as expiration approaches.
+          <a href="assets/figures/figure_3.png"><img src="assets/figures/figure_3.png" alt="Figure 3: Gamma of the call against stock price" loading="lazy"></a>
+          <figcaption><strong>Figure 3.</strong> Gamma of the COST call, Γ = e<sup>−qτ</sup>φ(d<sub>1</sub>)/(xσ√τ). At the actual maturity Gamma peaks near $796; it grows taller and narrower around the strike as expiration approaches.
             <span class="why">Why it matters: COST is trading on the flatter right-hand side of the long-dated Gamma curve.</span></figcaption>
         </figure>
         <figure>
           <a href="assets/figures/figure_4.png"><img src="assets/figures/figure_4.png" alt="Figure 4: Theta per day under course and market conventions" loading="lazy"></a>
-          <figcaption><strong>Figure 4.</strong> Theta per share per day at the actual maturity, under the course convention Θ = −u<sub>t</sub> and the market convention Θ<sub>mkt</sub> = u<sub>t</sub>. Both cross zero near $849.
-            <span class="why">Why it matters: below about $849 the European put's course Theta is negative, the same interest effect that gives the American put an early-exercise premium.</span></figcaption>
+          <figcaption><strong>Figure 4.</strong> Theta per share per day at the actual maturity, under the course convention Θ = −u<sub>t</sub> and the market convention Θ<sub>mkt</sub> = u<sub>t</sub>. Course Theta is positive throughout and largest near $1,100.
+            <span class="why">Why it matters: the dividend adds one negative term to the call's Theta, but it is too small to change the sign at any price shown, which fits with early exercise adding nothing.</span></figcaption>
         </figure>
         <figure>
-          <a href="assets/figures/figure_5.png"><img src="assets/figures/figure_5.png" alt="Figure 5: put value with linear and quadratic Taylor approximations" loading="lazy"></a>
-          <figcaption><strong>Figure 5.</strong> Value of the COST put compared with the Delta (linear) and Delta–Gamma (quadratic) Taylor approximations about the Dec 1, 2026 price.
+          <a href="assets/figures/figure_5.png"><img src="assets/figures/figure_5.png" alt="Figure 5: call value with linear and quadratic Taylor approximations" loading="lazy"></a>
+          <figcaption><strong>Figure 5.</strong> Value of the COST call compared with the Delta (linear) and Delta–Gamma (quadratic) Taylor approximations about the Dec 1, 2026 price.
             <span class="why">Why it matters: the tangent line lies below the convex price curve, and the Gamma term closes most of the gap for moderate moves.</span></figcaption>
         </figure>
         <figure>
@@ -208,27 +208,27 @@
             <span class="why">Why it matters: errors fall like h² until floating-point round-off takes over at very small steps.</span></figcaption>
         </figure>
         <figure class="span-2">
-          <a href="assets/figures/figure_7.png"><img src="assets/figures/figure_7.png" alt="Figure 7: Gamma and course Theta per day for the January 2028 and 45-day puts" loading="lazy"></a>
-          <figcaption><strong>Figure 7.</strong> Gamma (left) and course Theta per day (right) of the January 2028 put and the illustrative 45-day January 2027 put with the same strike.
-            <span class="why">Why it matters: the short-dated put's Gamma and Theta are concentrated near the strike, so its risk depends strongly on where the stock price sits.</span></figcaption>
+          <a href="assets/figures/figure_7.png"><img src="assets/figures/figure_7.png" alt="Figure 7: Gamma and course Theta per day for the January 2028 and 45-day calls" loading="lazy"></a>
+          <figcaption><strong>Figure 7.</strong> Gamma (left) and course Theta per day (right) of the January 2028 call and the illustrative 45-day January 2027 call with the same strike.
+            <span class="why">Why it matters: the short-dated call's Gamma and Theta are concentrated near the strike, so its risk depends strongly on where the stock price sits.</span></figcaption>
         </figure>
       </div>
     </section>
 
     <section id="code">
-      <h2>6. The Python script</h2>
+      <h2>The Python script</h2>
       <p>The script reproduces every table and figure in the paper. It needs Python 3.10 or newer with NumPy, SciPy, and Matplotlib.</p>
       <p><a class="button" href="downloads/costco_greeks.py" download>Download costco_greeks.py</a></p>
       <pre><code>pip install numpy scipy matplotlib
 python costco_greeks.py --outdir costco_results</code></pre>
       <p>It writes five CSV tables, a <code>diagnostics.json</code> file, and seven PNG/PDF figure pairs, and it checks put–call parity, the PDE identity Θ = ½σ²x²Γ + (r − q)xΔ − ru, the convexity lower bound, and that the American value is at least the European lattice value. It uses the retained inputs and does not download or authenticate historical quotes.</p>
-      <p class="small">The interactive parts of this page use a JavaScript port of the same formulas (<code>assets/greeks.js</code>). <code>tests/check_numbers.mjs</code> compares it with values produced by the Python script; the largest difference is about 2 × 10<sup>−13</sup>.</p>
+      <p class="small">The interactive parts of this page use a JavaScript port of the same formulas (<code>assets/greeks.js</code>). <code>tests/check_numbers.mjs</code> compares it with values produced by the Python script; the largest difference is about 4 × 10<sup>−13</sup>.</p>
     </section>
 
     <section id="notes">
-      <h2>7. Notes and references</h2>
+      <h2>Notes and references</h2>
       <ul class="small">
-        <li>The 20.29% volatility is the implied volatility Yahoo Finance reported for this put, retained as a model input. With the other inputs fixed, matching the reported $56.40 midpoint (bid $55.20, ask $57.60) would require about 24.49% in the European formula or 23.75% in the 200-step American lattice. The gap illustrates sensitivity to volatility; it is not evidence of mispricing.</li>
+        <li>The 32.64% volatility is the implied volatility Yahoo Finance reported for this call, retained as a model input. With the other inputs fixed, matching the reported $179.55 midpoint (bid $176.10, ask $183.00) would require about 26.05% in the European formula or 26.04% in the 200-step American lattice. The gap illustrates sensitivity to volatility; it is not evidence of mispricing.</li>
         <li>A bid–ask midpoint is a reference value, not a guaranteed execution price.</li>
         <li>The full paper is not posted here while it is under review.</li>
       </ul>

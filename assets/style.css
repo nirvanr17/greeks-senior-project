@@ -111,3 +111,4 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 36
 .try ol { margin: .4em 0 .6em; padding-left: 1.3em; }
 .try li { margin-bottom: .3em; }
 @media (max-width: 760px) { .primer { grid-template-columns: 1fr; } }
+.nw { white-space: nowrap; }

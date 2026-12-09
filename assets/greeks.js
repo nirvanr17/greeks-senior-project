@@ -1,6 +1,6 @@
 /*
- * Black–Scholes–Merton formulas for the COST $1,000 put, ported line for line
- * from downloads/costco_greeks.py (the v3 script that accompanies the paper).
+ * Black–Scholes–Merton formulas for the COST $1,000 call, ported line for line
+ * from downloads/costco_greeks.py (the script that accompanies the paper).
  *
  * Inputs are the retained values dated Dec 1, 2026.
  * They are not live market data and are not independently authenticated.
@@ -15,9 +15,9 @@
   const TAU_SHORT = 45 / 365;  // illustrative 45-day contract (Jan 15, 2027)
   const R = 0.045686;
   const Q = 0.00548;
-  const SIG = 0.2029;          // Yahoo Finance implied vol, retained input
-  const BID = 55.2;
-  const ASK = 57.6;
+  const SIG = 0.3264;          // Yahoo Finance implied vol for this call, retained input
+  const BID = 176.1;
+  const ASK = 183.0;
 
   // Standard normal density.
   function pdf(z) {
@@ -71,7 +71,7 @@
     return [d1, d1 - s * Math.sqrt(tau)];
   }
 
-  function price(x, tau, kind = "put", s = SIG, r = R, q = Q) {
+  function price(x, tau, kind = "call", s = SIG, r = R, q = Q) {
     const [d1, d2] = d12(x, tau, s, r, q);
     const dq = Math.exp(-q * tau);
     const dr = Math.exp(-r * tau);
@@ -79,7 +79,7 @@
     return K * dr * cdf(-d2) - x * dq * cdf(-d1);
   }
 
-  function delta(x, tau, kind = "put", s = SIG, r = R, q = Q) {
+  function delta(x, tau, kind = "call", s = SIG, r = R, q = Q) {
     const [d1] = d12(x, tau, s, r, q);
     const dq = Math.exp(-q * tau);
     if (kind === "call") return dq * cdf(d1);
@@ -92,7 +92,7 @@
   }
 
   // Course convention: Theta = -u_t = u_tau, per year.
-  function thetaCourse(x, tau, kind = "put", s = SIG, r = R, q = Q) {
+  function thetaCourse(x, tau, kind = "call", s = SIG, r = R, q = Q) {
     const [d1, d2] = d12(x, tau, s, r, q);
     const dq = Math.exp(-q * tau);
     const dr = Math.exp(-r * tau);
@@ -101,7 +101,7 @@
     return base - r * K * dr * cdf(-d2) + q * x * dq * cdf(-d1);
   }
 
-  // Cox–Ross–Rubinstein put lattice with a continuous dividend yield.
+  // Cox–Ross–Rubinstein call lattice with a continuous dividend yield.
   function crr(x, tau, steps = 200, american = false, s = SIG, r = R, q = Q) {
     const dt = tau / steps;
     const up = Math.exp(s * Math.sqrt(dt));
@@ -110,13 +110,13 @@
     const disc = Math.exp(-r * dt);
     let values = new Float64Array(steps + 1);
     for (let j = 0; j <= steps; j++) {
-      values[j] = Math.max(K - x * Math.pow(up, j) * Math.pow(down, steps - j), 0);
+      values[j] = Math.max(x * Math.pow(up, j) * Math.pow(down, steps - j) - K, 0);
     }
     for (let n = steps - 1; n >= 0; n--) {
       for (let j = 0; j <= n; j++) {
         let v = disc * (prob * values[j + 1] + (1 - prob) * values[j]);
         if (american) {
-          const ex = Math.max(K - x * Math.pow(up, j) * Math.pow(down, n - j), 0);
+          const ex = Math.max(x * Math.pow(up, j) * Math.pow(down, n - j) - K, 0);
           if (ex > v) v = ex;
         }
         values[j] = v;
@@ -130,21 +130,9 @@
     return K * Math.exp(-(r - q + 1.5 * s * s) * tau);
   }
 
-  // Stock price where course Theta changes sign (bisection on [700, 1000]).
-  function thetaZero(tau) {
-    let lo = 700, hi = 1000;
-    let flo = thetaCourse(lo, tau);
-    for (let i = 0; i < 200; i++) {
-      const mid = 0.5 * (lo + hi);
-      const fm = thetaCourse(mid, tau);
-      if ((fm < 0) === (flo < 0)) { lo = mid; flo = fm; } else { hi = mid; }
-    }
-    return 0.5 * (lo + hi);
-  }
-
   const api = {
     S0, K, TAU, TAU_SHORT, R, Q, SIG, BID, ASK,
-    pdf, cdf, d12, price, delta, gamma, thetaCourse, crr, gammaPeak, thetaZero,
+    pdf, cdf, d12, price, delta, gamma, thetaCourse, crr, gammaPeak,
   };
 
   if (typeof module !== "undefined" && module.exports) module.exports = api;
