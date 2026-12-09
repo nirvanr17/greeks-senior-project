@@ -175,31 +175,28 @@
     const v = {};
     for (const k of ks) {
       const t = MATS[k].tau;
-      v[k] = { u: G.price(x, t), d: G.delta(x, t), g: G.gamma(x, t), th: G.thetaCourse(x, t) / 365, am: american(x, k) };
+      v[k] = { u: G.price(x, t), d: G.delta(x, t), g: G.gamma(x, t), th: G.thetaCourse(x, t) / 365 };
     }
     const head = "<thead><tr><th>Per share, at x = " + money(x) + "</th>" +
       ks.map((k) => `<th class="col-${MATS[k].cls}">${MATS[k].label}</th>`).join("") + "</tr></thead>";
     const rows = [
-      ["European put value u", (k) => money(v[k].u, 4)],
-      ["Delta Δ", (k) => fmt(v[k].d, 4)],
-      ["Gamma Γ (per dollar)", (k) => v[k].g.toFixed(6)],
-      ["Course Theta Θ per day", (k) => fmt(v[k].th, 4)],
-      ["Shares to delta-hedge one long contract", (k) => (-100 * v[k].d).toFixed(1)],
-      ["Change in hedge for a further $1 move (shares)", (k) => (100 * v[k].g).toFixed(2)],
-      ["American value (CRR, 200 steps)", (k) => money(v[k].am, 2)],
+      ["Put value", (k) => money(v[k].u, 4)],
+      ["Delta Δ: change per $1 rise in the stock", (k) => fmt(v[k].d, 4)],
+      ["Gamma Γ: change in Delta per $1", (k) => v[k].g.toFixed(6)],
+      ["Theta Θ: value lost per day (course sign)", (k) => fmt(v[k].th, 4)],
     ];
     readout.innerHTML = head + "<tbody>" + rows.map(([name, f]) => "<tr><td>" + name + "</td>" + ks.map((k) => "<td>" + f(k) + "</td>").join("") + "</tr>").join("") + "</tbody>";
 
     // A short, hedged plain-language reading of the current numbers.
     const parts = [];
     if (v.long) {
-      parts.push(`For the January 2028 put at ${money(x)}, a $1 rise in COST lowers the model value by about ${money(-v.long.d, 2)} per share, and a hedger holding one long contract would own about ${(-100 * v.long.d).toFixed(1)} shares.`);
+      parts.push(`At a stock price of ${money(x)}, a $1 rise in COST lowers the January 2028 put's value by about ${money(-v.long.d, 2)} per share (Delta ${fmt(v.long.d, 4)}).`);
     }
     if (v.long && v.short) {
       const ratio = v.short.g / v.long.g;
       parts.push(ratio >= 1
-        ? `Here the illustrative 45-day put's Gamma is about ${ratio.toFixed(1)} times the long put's, so its hedge would need adjusting faster.`
-        : `Here the illustrative 45-day put's Gamma is only about ${ratio.toFixed(2)} times the long put's: away from the strike, short-dated Gamma falls toward zero.`);
+        ? `The 45-day put's Gamma is about ${ratio.toFixed(1)} times as large, so its Delta changes faster.`
+        : `The 45-day put's Gamma is only about ${ratio.toFixed(2)} times as large here: far from the strike, a short-dated put's Gamma falls toward zero.`);
     }
     const peakL = G.gammaPeak(G.TAU), peakS = G.gammaPeak(G.TAU_SHORT);
     parts.push(`Gamma peaks near ${money(peakL, 0)} for January 2028 and near ${money(peakS, 0)} for 45 days.`);
@@ -246,7 +243,7 @@
     el("path", { d: pathFor(c, tx, lin), class: "curve linear" }, c.gLines);
     el("path", { d: pathFor(c, tx, quad), class: "curve quad" }, c.gLines);
     const lg = el("g", { class: "legend", transform: `translate(${c.m.l + c.pw - 230}, ${c.m.t + 10})` }, c.gLines);
-    [["Full repricing", "exact " + MATS[k].cls], ["Delta (linear)", "linear"], ["Delta–Gamma (quadratic)", "quad"]].forEach(([name, cls], i) => {
+    [["Exact value", "exact " + MATS[k].cls], ["Delta only", "linear"], ["Delta + Gamma", "quad"]].forEach(([name, cls], i) => {
       el("line", { x1: 0, x2: 26, y1: i * 20, y2: i * 20, class: "curve " + cls }, lg);
       const tt = el("text", { x: 34, y: i * 20 + 4 }, lg); tt.textContent = name;
     });
@@ -263,10 +260,10 @@
     const lin = D * h, quad = lin + 0.5 * Gm * h * h;
     const rel = (e) => (exact === 0 ? "" : ` (${(100 * Math.abs(e) / Math.abs(exact)).toFixed(1)}%)`);
     taylorTable.innerHTML =
-      `<thead><tr><th>${MATS[k].label}, h = ${money(h)}</th><th>Change in put value</th><th>Error vs full repricing</th></tr></thead><tbody>` +
-      `<tr><td>Full repricing</td><td>${money(exact, 4)}</td><td>—</td></tr>` +
-      `<tr><td>Delta (linear) Δh</td><td>${money(lin, 4)}</td><td>${money(lin - exact, 4)}${rel(lin - exact)}</td></tr>` +
-      `<tr><td>Delta–Gamma (quadratic) Δh + ½Γh²</td><td>${money(quad, 4)}</td><td>${money(quad - exact, 4)}${rel(quad - exact)}</td></tr>` +
+      `<thead><tr><th>${MATS[k].label}, stock moves ${money(h)}</th><th>Change in put value</th><th>Error</th></tr></thead><tbody>` +
+      `<tr><td>Exact (recomputed from the formula)</td><td>${money(exact, 4)}</td><td>—</td></tr>` +
+      `<tr><td>Delta only: Δh (straight line)</td><td>${money(lin, 4)}</td><td>${money(lin - exact, 4)}${rel(lin - exact)}</td></tr>` +
+      `<tr><td>Delta + Gamma: Δh + ½Γh² (curve)</td><td>${money(quad, 4)}</td><td>${money(quad - exact, 4)}${rel(quad - exact)}</td></tr>` +
       `</tbody>`;
     const c = taylorChart;
     c.gMark.innerHTML = "";

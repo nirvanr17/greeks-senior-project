@@ -2,7 +2,7 @@
  * Black–Scholes–Merton formulas for the COST $1,000 put, ported line for line
  * from downloads/costco_greeks.py (the v3 script that accompanies the paper).
  *
- * Inputs are the values retained from the FIN 450 case study (Dec 1, 2026).
+ * Inputs are the retained values dated Dec 1, 2026.
  * They are not live market data and are not independently authenticated.
  * Theta uses the paper's course convention: Theta = -u_t = u_tau, per year.
  */

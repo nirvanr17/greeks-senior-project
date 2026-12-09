@@ -100,3 +100,14 @@ footer { border-top: 1px solid var(--line); margin-top: 48px; padding: 20px 0 36
   th, td { padding: 6px 7px; }
   .readout td:first-child { min-width: 150px; }
 }
+.primer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 1em 0; }
+.pcard { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+.pcard h3 { margin: 0 0 .4em; font-size: 1.05rem; color: var(--accent); }
+.pcard p { margin: 0 0 .5em; font-size: .95rem; }
+.greeks { margin: 0; padding-left: 1.1em; font-size: .95rem; }
+.greeks li { margin-bottom: .3em; }
+.try { background: #f3f7f1; border: 1px solid #cfe0c9; border-radius: 10px; padding: 12px 18px 6px; margin: 1em 0; }
+.try-title { margin: 0; font: 600 .8rem system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #3c6e2f; }
+.try ol { margin: .4em 0 .6em; padding-left: 1.3em; }
+.try li { margin-bottom: .3em; }
+@media (max-width: 760px) { .primer { grid-template-columns: 1fr; } }

@@ -4,7 +4,7 @@ Run: python costco_greeks.py --outdir costco_results
 Dependencies: numpy, scipy, matplotlib (Python 3.10 or newer).
 Outputs: five CSV tables, diagnostics.json, and seven PNG/PDF figure pairs.
 
-Inputs are transcribed from the author's FIN 450 draft, dated December 1,
+Inputs are transcribed from the author's retained data, dated December 1,
 2026. This script does not download or independently authenticate historical
 quotes. SIG = 20.29% is the implied volatility Yahoo Finance reported for this put,
 retained as a model input; it is not calibrated to the stated midpoint. The 45-day comparison is hypothetical.
@@ -110,7 +110,7 @@ def write_csv(path, header, rows):
 def tables_and_checks(out):
     u, D, G, Th = price(S0, TAU), delta(S0, TAU), gamma(S0, TAU), theta_course(S0, TAU)
     write_csv(out / "table1_inputs.csv", ["input", "symbol", "value", "basis"], [
-        ["Stock price", "x", S0, "Reported FIN 450 / Yahoo snapshot, Dec 1 2026"],
+        ["Stock price", "x", S0, "Reported Yahoo snapshot, Dec 1 2026"],
         ["Strike", "K", K, "Reported contract terms"],
         ["Maturity in years", "tau", TAU, "416 / 365"],
         ["Continuous risk-free rate", "r", R, "Interpolated Treasury input; rounded"],
