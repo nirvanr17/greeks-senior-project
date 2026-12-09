@@ -1,6 +1,6 @@
 # The Greeks of a Costco Put: interactive companion
 
-A static companion page for the MAT 499 senior project *Mathematical Explorations of the Greeks Applied in Finance* (Saint Leo University). It covers three Greeks (Delta, Gamma, Theta). It explains the basic ideas in plain language, lets a reader move the COST stock price and watch Delta and Gamma respond, compare the January 2028 $1,000 put with an illustrative 45-day put, test Taylor (Delta and Delta–Gamma) approximations, view the paper's seven figures, and download the Python script.
+A static companion page for the MAT 499 senior project *Mathematical Exploration of the Greeks Applied in Finance* (Saint Leo University). It covers three Greeks (Delta, Gamma, Theta). It explains the basic ideas in plain language, lets a reader move the COST stock price and watch Delta and Gamma respond, compare the January 2028 $1,000 put with an illustrative 45-day put, test Taylor (Delta and Delta–Gamma) approximations, view the paper's seven figures, and download the Python script.
 
 All values are model values from inputs retained as of December 1, 2026 (σ = 20.29%, the implied volatility Yahoo Finance reported for this put). They are not live data, and the 45-day contract is illustrative. The full paper is not included here.
 
