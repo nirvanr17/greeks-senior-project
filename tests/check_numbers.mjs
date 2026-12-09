@@ -23,8 +23,8 @@ for (const k of ["long", "short"]) {
   check(`american ${k}`, G.crr(G.S0, taus[k], 200, true), ref.american_200[k]);
   check(`european lattice ${k}`, G.crr(G.S0, taus[k], 200, false), ref.european_200[k]);
 }
-check("call price", G.price(G.S0, G.TAU, "call"), ref.call_long.price);
-check("call delta", G.delta(G.S0, G.TAU, "call"), ref.call_long.delta);
-check("call theta", G.thetaCourse(G.S0, G.TAU, "call"), ref.call_long.theta);
+check("put price", G.price(G.S0, G.TAU, "put"), ref.put_long.price);
+check("put delta", G.delta(G.S0, G.TAU, "put"), ref.put_long.delta);
+check("put theta", G.thetaCourse(G.S0, G.TAU, "put"), ref.put_long.theta);
 console.log(`${failures === 0 ? "OK" : "FAILED"}: largest absolute difference ${worst.toExponential(2)}`);
 process.exit(failures === 0 ? 0 : 1);

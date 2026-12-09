@@ -13,7 +13,7 @@ spec.loader.exec_module(cg)
 
 points = []
 for tau_name, tau in [("long", cg.TAU), ("half", 0.5), ("short", cg.TAU_SHORT)]:
-    for x in [650, 800, 849.24, 890.29, 950, 987.5, 1000, 1019.41, 1073.06, 1126.71, 1200, 1300, 1450]:
+    for x in [650, 796.16, 850, 950, 965.75, 975.64, 1000, 1019.41, 1073.06, 1126.71, 1180.37, 1300, 1450]:
         points.append({
             "tau": tau_name, "x": x,
             "price": float(cg.price(x, tau)), "delta": float(cg.delta(x, tau)),
@@ -21,8 +21,8 @@ for tau_name, tau in [("long", cg.TAU), ("half", 0.5), ("short", cg.TAU_SHORT)]:
         })
 american = {name: cg.crr(cg.S0, tau, american=True) for name, tau in [("long", cg.TAU), ("short", cg.TAU_SHORT)]}
 european_lattice = {name: cg.crr(cg.S0, tau) for name, tau in [("long", cg.TAU), ("short", cg.TAU_SHORT)]}
-call = {"price": float(cg.price(cg.S0, cg.TAU, "call")), "delta": float(cg.delta(cg.S0, cg.TAU, "call")),
-        "theta": float(cg.theta_course(cg.S0, cg.TAU, "call"))}
-out = {"points": points, "american_200": american, "european_200": european_lattice, "call_long": call}
+put = {"price": float(cg.price(cg.S0, cg.TAU, "put")), "delta": float(cg.delta(cg.S0, cg.TAU, "put")),
+       "theta": float(cg.theta_course(cg.S0, cg.TAU, "put"))}
+out = {"points": points, "american_200": american, "european_200": european_lattice, "put_long": put}
 (root / "tests" / "reference.json").write_text(json.dumps(out, indent=1))
 print("wrote", len(points), "points")
